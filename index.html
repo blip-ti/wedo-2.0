@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тестирование преподавателей: WeDo 2.0</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- WELCOME SCREEN -->
+    <section id="welcome-screen" class="screen active">
+      <div class="welcome-card card">
+        <h1 class="app-title">Тестирование WeDo 2.0</h1>
+        <p class="app-subtitle">Для преподавателей робототехники и программирования</p>
+        
+        <form id="welcome-form">
+          <div class="input-group">
+            <label for="user-name">Введите ваше ФИО</label>
+            <input type="text" id="user-name" required placeholder="Иванов Иван Иванович" autocomplete="name">
+          </div>
+          
+          <div class="subject-selection">
+            <span class="selection-label">Выберите предмет тестирования</span>
+            <div class="subject-options">
+              <label class="subject-card" for="subject-robotics">
+                <input type="radio" name="subject" id="subject-robotics" value="robotics" required>
+                <div class="subject-card-content">
+                  <div class="subject-icon">🤖</div>
+                  <h3>Робототехника</h3>
+                  <p>Конструктор и механика LEGO WeDo 2.0</p>
+                </div>
+              </label>
+              
+              <label class="subject-card" for="subject-programming">
+                <input type="radio" name="subject" id="subject-programming" value="programming">
+                <div class="subject-card-content">
+                  <div class="subject-icon">💻</div>
+                  <h3>Программирование</h3>
+                  <p>Среда программирования LEGO WeDo 2.0</p>
+                </div>
+              </label>
+            </div>
+          </div>
+          
+          <button type="submit" id="start-btn" class="btn primary-btn btn-glow">Начать тест</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quiz-screen" class="screen">
+      <div class="quiz-card card">
+        <header class="quiz-header">
+          <div class="quiz-info">
+            <span id="quiz-category" class="badge">Робототехника</span>
+            <span id="question-counter">Вопрос 1 из 20</span>
+          </div>
+          <div class="progress-container">
+            <div id="progress-bar" class="progress-bar" style="width: 5%"></div>
+          </div>
+        </header>
+
+        <main class="quiz-main">
+          <h2 id="question-text" class="question-text">Загрузка вопроса...</h2>
+          <div id="choices-container" class="choices-container">
+            <!-- Choices will be rendered here dynamically -->
+          </div>
+        </main>
+
+        <footer class="quiz-footer">
+          <button id="next-btn" class="btn primary-btn" disabled>Далее</button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- SUCCESS SCREEN -->
+    <section id="success-screen" class="screen">
+      <div class="success-card card">
+        <div class="badge-success">🎉 Поздравляем!</div>
+        <h1 class="result-title">Тест успешно пройден</h1>
+        <p id="success-score-text" class="result-subtitle">Вы ответили верно на 18 из 20 вопросов.</p>
+        
+        <div class="certificate-preview-container">
+          <h3>Ваш сертификат:</h3>
+          <div class="canvas-wrapper">
+            <canvas id="certificate-canvas" width="1054" height="1492"></canvas>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="download-btn" class="btn primary-btn btn-glow">Скачать сертификат</button>
+          <button id="success-restart-btn" class="btn secondary-btn">Пройти заново</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAILURE SCREEN -->
+    <section id="failure-screen" class="screen">
+      <div class="failure-card card">
+        <div class="badge-failure">😢 Недостаточно баллов</div>
+        <h1 class="result-title">Тест не пройден</h1>
+        <p id="failure-score-text" class="result-subtitle">Вы ответили верно на 11 из 20 вопросов.</p>
+        <p class="failure-desc">Для получения сертификата необходимо набрать как минимум 70% правильных ответов (14 из 20).</p>
+        
+        <div class="result-actions">
+          <button id="failure-restart-btn" class="btn primary-btn btn-glow">Попробовать снова</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  
+  <script src="app.js"></script>
+</body>
+</html>
